@@ -1,0 +1,212 @@
+import datetime
+import random
+from googletrans import Translator
+import re
+def length_convertor():
+    print("Length Convertor")
+    while True:
+     choice = input("Choose conversion: (meters to feet/feet to meters) or type 'back' to change category:").lower().strip()
+     if choice == "meters to feet":
+        meters = float(input("Enter meters:"))
+        print(f"{meters} meters = {meters * 3.28084} feet")
+     elif choice == "feet to meters":
+        feet = float(input("Enter feet:"))
+        print(f"{feet} feet = {feet / 3.28084} meters")
+     elif choice == "back":
+        break
+     else:
+      print("Invalid choice. Try again.")
+def temperature_convertor():
+    print("Temperature Convertor")
+    while True:
+     choice = input("Choose conversion: (celsius to fahrenheit/fahrenheit to celsius) or type 'back' to change category:").lower().strip()
+     if choice == "celsius to fahrenheit":
+        celsius = float(input("Enter value:"))
+        print(f"{celsius} celsius = {(celsius * 9/5) + 32} fahrenheit")
+     elif choice == "fahrenheit to celsius":
+        fahrenheit = float(input("Enter value:"))
+        print(f"{fahrenheit} fahrenheit = {(fahrenheit - 32) * 5/9} fahrenheit")
+     elif choice == "back":
+        break
+     else:
+      print("Invalid choice. Try again.")
+def weight_conversion():
+    print("Weight Convertor")
+    while True:
+     choice = input("Choose conversion: (kgs to pounds/pounds to kgs) or type 'back' to change category:").lower().strip()
+     if choice == "kgs to pounds":
+        kilograms = float(input("Enter kilograms:"))
+        print(f"{kilograms} kilograms = {kilograms * 2.2046} pounds")
+     elif choice == "pounds to kgs":
+        pounds = float(input("Enter pounds:"))
+        print(f"{pounds} pounds = {pounds / 2.2046} kilograms")
+     elif choice == "back":
+        break
+     else:
+       print("Invalid choice. Try again.")
+def speed_conversion():
+  print("Speed Convertor")
+  while True:
+     choice = input("Choose conversion: (kph to mph/mph to kph) or type 'back' to change category:").lower().strip()
+     if choice == "kph to mph":
+        kilometers_per_hour = float(input("Enter kilometers per hour:"))
+        print(f"{kilometers_per_hour} kilometers = {kilometers_per_hour * 0.621371} miles")
+     elif choice == "mph to kph":
+        miles_per_hour = float(input("Enter miles per hour:"))
+        print(f"{miles_per_hour} miles = {miles_per_hour * 1.609344} kilometers")
+     elif choice == "back":
+        break
+     else:
+       print("Invalid choice. Try again.")
+def volume_conversion():
+  print("Volume Convertor")
+  while True:
+     choice = input("Choose conversion: (cubic meters to cubic feet/cubic feet to cubic meters/liters to gallons/gallons to liters) or type 'back' to change category:").lower().strip()
+     if choice == "cubic meters to cubic feet":
+        cubic_meters = float(input("Enter cubic meters:"))
+        print(f"{cubic_meters} cubic meters = {cubic_meters * 35.3147} cubic feet")
+     elif choice == "cubic feet to cubic meters":
+        cubic_feet = float(input("Enter cubic feet:"))
+        print(f"{cubic_feet} cubic feet = {cubic_feet / 35.3147} cubic meters")
+     elif choice == "liters to gallons":
+        liters = float(input("Enter liters:"))
+        print(f"{liters} liters = {liters * 0.264172} gallons")
+     elif choice == "gallons to liters":
+        gallons = float(input("Enter gallons:"))
+        print(f"{gallons} gallons = {gallons / 0.264172} liters")
+     elif choice == "back":
+        break
+     else:
+       print("Invalid choice. Try again.")
+
+
+def tell_time():
+   time_telling = True
+   while time_telling == True:
+    now = datetime.datetime.now()
+
+    print("Current date and time:")
+    print(now.strftime("%A, %d %B %Y, %H:%M"))
+
+    again = input("Do you want me to tell the time again? (yes/no):").lower().strip()
+    if again == "yes":
+       time_telling = True
+    elif again == "no":
+       print("Goodbye")
+       break
+      
+
+def tell_joke():
+   while True:
+    choose_category = input("What kind of joke would you like? (regular/dad/work) or type 'back' to change category:").lower().strip()
+    if choose_category == "regular":
+      regular_jokes = ["Why dont skeletons fight each other? They don’t have the guts.","I told my wife she was drawing her eyebrows too high. She looked surprised.","What do you call fake spaghetti? An impasta.","I’m reading a book on anti-gravity. It’s impossible to put down.","Why did the scarecrow win an award? Because he was outstanding in his field.","I used to play piano by ear, but now I use my hands.","What do you call a fish wearing a bowtie? Sofishticated.","I asked the gym instructor if he could teach me to do the splits. He said, “How flexible are you?” I said, “I can’t make it on Tuesdays.”","I told my computer I needed a break. It gave me a blue screen.","Why did the bicycle fall over? It was two-tired."]
+      print(random.choice(regular_jokes))
+    elif choose_category == "dad":
+      dad_jokes = ["I only know 25 letters of the alphabet. I don’t know y.","Want to hear a joke about construction? I’m still working on it.","I used to hate facial hair… but then it grew on me.","Why can’t you hear a pterodactyl go to the bathroom? Because the “P” is silent.","I ordered a chicken and an egg from Amazon. I’ll let you know.","What do you call a factory that makes okay products? A satisfactory.","I’m on a seafood diet. I see food and I eat it.","Why did the dad bring a ladder to the bar? Because he heard the drinks were on the house.","I asked my dog what’s two minus two. He said nothing.","I told my kids I’m 90% dad, 10% bad jokes. They said that’s 100% accurate."]
+      print(random.choice(dad_jokes))
+    elif choose_category == "work":
+      work_jokes = ["My boss told me to have a good day… so I went home.","I asked for a raise. They said, “We prefer to give you character development.”","Why did the developer go broke? Because he used up all his cache.","I told HR I needed a mental health day. They gave me a spreadsheet.","Meetings: where minutes are kept and hours are lost.","I love deadlines. I like the whooshing sound they make as they fly by.","My job is secure. No one else wants it.","I accidentally sent a spreadsheet to my crush. Now she knows I’m Excel-lent.","I work well under pressure… especially if it’s coffee-related.","I asked ChatGPT to write my performance review. It said, “You’re doing great. Please don’t replace me.”"]
+      print(random.choice(work_jokes))
+    elif choose_category == "back":
+      break
+    else:
+       print("Invalid choice. Try again.")
+       
+       
+       
+def translator_tool():
+   translator = Translator()
+   phrase = input("Enter phrase to translate: ")
+   lang = input("Enter target language code (e.g. 'el' for Greek): ")
+   result = translator.translate(phrase, dest=lang)
+   print(f"Translation: {result.text}")
+
+
+
+def smart_calculator():
+    print("🧮 Smart Calculator Ready!")
+    while True:
+        user_input = input("Enter your calculation (or type 'back' to exit): ").lower().strip()
+        if user_input == "back":
+            break
+
+        try:
+            # Handle direct math expressions
+            if re.match(r'^[\d\s\+\-\*/\(\)\.]+$', user_input):
+                result = eval(user_input)
+                print(f"Result: {result}")
+
+            # Handle natural language
+            elif "square of" in user_input:
+                num = float(user_input.split("square of")[1])
+                print(f"Result: {num ** 2}")
+            elif "half of" in user_input:
+                num = float(user_input.split("half of")[1])
+                print(f"Result: {num / 2}")
+            elif "double" in user_input:
+                num = float(user_input.split("double")[1])
+                print(f"Result: {num * 2}")
+            elif "percent of" in user_input:
+                parts = user_input.split("percent of")
+                percent = float(parts[0].replace("what is", "").replace("%", "").strip())
+                base = float(parts[1].strip())
+                print(f"Result: {(percent / 100) * base}")
+            elif "add" in user_input and "and" in user_input:
+                parts = user_input.replace("add", "").split("and")
+                x = float(parts[0])
+                y = float(parts[1])
+                print(f"Result: {x + y}")
+            elif "subtract" in user_input and "from" in user_input:
+                parts = user_input.replace("subtract", "").split("from")
+                x = float(parts[0])
+                y = float(parts[1])
+                print(f"Result: {y - x}")
+            else:
+                print("❌ Sorry, I didn't understand that. Try a simpler phrase.")
+        except Exception as e:
+            print(f"⚠️ Error: {e}")
+   
+
+   
+def main_menu():
+    while True:
+        print("\n📋 Main Menu")
+        print("1. Length Conversion")
+        print("2. Temperature Conversion")
+        print("3. Weight Conversion")
+        print("4. Speed Conversion")
+        print("5. Volume Conversion")
+        print("6. Tell Time")
+        print("7. Tell a Joke")
+        print("8. Translate a Phrase")
+        print("9. Smart Calculator")
+        print("0. Exit")
+
+        choice = input("Choose an option (0-9): ").strip()
+
+        if choice == "1":
+            length_convertor()
+        elif choice == "2":
+            temperature_convertor()
+        elif choice == "3":
+            weight_conversion()
+        elif choice == "4":
+            speed_conversion()
+        elif choice == "5":
+            volume_conversion()
+        elif choice == "6":
+            tell_time()
+        elif choice == "7":
+            tell_joke()
+        elif choice == "8":
+            translator_tool()  # Make sure you renamed your translator function
+        elif choice == "9":
+            smart_calculator()
+        elif choice == "0":
+            print("👋 Goodbye!")
+            break
+        else:
+            print("❌ Invalid choice. Please enter a number from 0 to 9.")
+
+main_menu()
